@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research and Innovation (BTMD17608)</title>
+<meta name="description" content="Course page for Research and Innovation, B.Tech Semester VI, SCET Surat. Units, class notes, references and research toys.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--lab:#F3F8F4;--ink:#22313A;--soft:#5B6B73;--green:#1F6B4F;--red:#C8372D;--yel:#FFE76A;--pink:#FFC9D6;--mint:#BFEBD2;--sky:#BFE3F5;--line:#D5E2DA;--serif:'Literata',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--lab);color:var(--ink);font:18px/1.75 var(--serif)}
+h1,h2,h3{font-weight:700;line-height:1.2;margin:0 0 .5rem}
+h2{font-size:clamp(1.6rem,3.6vw,2.1rem);display:flex;gap:12px;align-items:baseline}
+.sn{font:500 1rem var(--mono);color:var(--red)}
+p{margin:0 0 1rem;max-width:66ch}a{color:var(--green)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+section{padding:52px 0}
+#bar{position:fixed;top:0;left:0;height:5px;width:0;background:var(--red);z-index:20}
+nav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:12px;padding-bottom:12px;align-items:center}
+nav b{font:500 .95rem var(--mono);margin-right:auto;color:var(--green)}
+nav a{font:500 .85rem var(--mono);color:var(--ink);text-decoration:none}nav a:hover{background:var(--yel)}
+.btn{display:inline-block;font:500 .95rem var(--mono);background:var(--green);color:#fff;border:2px solid var(--green);border-radius:4px;padding:8px 18px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--ink);border-color:var(--ink)}.btn.alt{background:transparent;color:var(--green)}.btn.alt:hover{background:var(--mint);color:var(--ink)}
+.btn.sm{font-size:.85rem;padding:3px 12px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:52px 0}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.5rem);line-height:1.08}
+.by{font-size:1.05rem;color:var(--soft);margin:6px 0 14px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 22px;list-style:none}
+.kw li{font:500 .8rem var(--mono);background:var(--mint);padding:1px 10px;border-radius:3px}.kw li:nth-child(3n+2){background:var(--yel)}.kw li:nth-child(3n){background:var(--sky)}
+.sheet{background:#fff;border:1px solid var(--line);border-left:4px solid #F2B8B3;border-radius:4px;box-shadow:0 8px 22px rgba(34,49,58,.08);padding:20px 22px;position:relative}
+.cap{font:400 .8rem/1.5 var(--mono);color:var(--soft);margin:8px 0 0;max-width:none}
+#net{width:100%;height:auto;display:block}
+.pulse{animation:pulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.35)}}
+.stamp{position:absolute;right:-8px;top:-22px;width:98px;height:98px;border:4px double var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;font:500 .8rem/1.2 var(--mono);background:#fff;transform:rotate(-10deg);animation:stamp .6s .8s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{transform:scale(2.6) rotate(-25deg);opacity:0}to{transform:rotate(-10deg);opacity:1}}
+.abs{font-size:1.25rem;line-height:1.8}
+.w{opacity:0;transition:opacity .2s}.w.on{opacity:1}
+mark{background:linear-gradient(var(--yel),var(--yel)) 0 90%/0 .85em no-repeat;color:inherit;transition:background-size .7s}
+mark.on{background-size:100% .85em}mark:nth-of-type(even){background-image:linear-gradient(var(--pink),var(--pink))}
+.band{background:#fff;border-block:1px solid var(--line)}
+.toc{display:grid;gap:2px;margin-top:18px}
+.tr{display:flex;align-items:baseline;gap:10px;font:inherit;color:var(--ink);background:none;border:0;border-radius:4px;padding:8px 10px;cursor:pointer;text-align:left;width:100%}
+.tr:hover{background:var(--lab)}.tr[aria-pressed=true]{background:var(--yel)}
+.num{font:500 .95rem var(--mono);color:var(--red);width:1.5em}.tt{font-weight:600}.dots{flex:1;border-bottom:2px dotted var(--soft);transform:translateY(-4px)}.hr{font:400 .85rem var(--mono);color:var(--soft)}
+#panel{margin-top:22px;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:4px;background:#fff;padding:22px}
+#panel>*{animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.rev{border-left:4px solid var(--red);background:#FFF1F0;padding:8px 14px;margin:10px 0 16px;font-style:italic}
+.rev b{font:500 .8rem var(--mono);color:var(--red);font-style:normal;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+#panel ul{margin:6px 0 0;padding-left:20px}li{margin-bottom:5px}
+.note{background:var(--lab);border:1px dashed var(--soft);border-radius:4px;padding:10px 14px;font-size:1rem}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;margin-top:20px}
+.fig h3{font-size:1.1rem}.fig .no{font:500 .85rem var(--mono);color:var(--red)}
+label{display:block;font:500 .85rem var(--mono);margin-top:10px}
+select{width:100%;font:inherit;font-size:1rem;padding:6px 8px;border:2px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+.out{background:var(--yel);padding:12px 14px;border-radius:4px;margin-top:14px;font-weight:600;min-height:5.5em}
+.fn{height:28px;background:var(--green);border-radius:3px;margin:6px auto;transition:width .6s;color:#fff;font:500 .8rem/28px var(--mono);text-align:center;white-space:nowrap;overflow:hidden}
+.fn.dim{background:var(--line);color:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.opts button{font:500 .78rem var(--mono);background:#fff;border:2px solid var(--green);color:var(--green);border-radius:4px;padding:3px 8px;cursor:pointer}.opts button:hover{background:var(--mint)}
+.item{background:var(--sky);padding:12px 14px;border-radius:4px;font-weight:600;min-height:4.2em}
+.msg{font-size:1rem;min-height:3.2em;margin:8px 0 0;max-width:none}
+table{border-collapse:collapse;width:100%;font-size:1rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}th{font:500 .8rem var(--mono);color:var(--soft)}td:last-child,th:last-child{text-align:right}
+.bar{display:flex;height:30px;border-radius:4px;overflow:hidden;margin:8px 0;font:500 .75rem var(--mono)}.bar span{display:grid;place-items:center}
+.ref li,.tool li{margin-bottom:10px}.ref{padding-left:1.4rem}
+.author{display:grid;grid-template-columns:230px 1fr;gap:38px;align-items:start}
+.photo{background:#fff;border:1px solid var(--line);padding:10px;border-radius:4px;box-shadow:0 10px 24px rgba(34,49,58,.12);aspect-ratio:4/5;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1;border-radius:2px}
+.photo span{position:absolute;inset:10px;display:grid;place-items:center;background:var(--mint);font:700 3.6rem var(--serif);color:var(--green)}
+.author h3{font-size:1.9rem;margin:0}.role{font:500 .95rem var(--mono);color:var(--red);margin:4px 0}.inst{color:var(--soft);font-size:1rem}
+.stats{display:flex;gap:16px 26px;flex-wrap:wrap;padding:0;list-style:none;margin:16px 0}.stats li{border-top:3px solid var(--green);padding-top:4px;font-size:.9rem;color:var(--soft)}.stats b{display:block;font-size:1.6rem;color:var(--ink)}
+.ack{background:var(--green);color:#fff}.ack h2,.ack .sn{color:#fff}.ack .btn{background:var(--yel);border-color:var(--yel);color:var(--ink)}.ack .btn.alt{background:transparent;color:#fff;border-color:#fff}.ack .btn.alt:hover{background:#fff;color:var(--ink)}
+footer{padding:18px;text-align:center;font:400 .8rem var(--mono);color:var(--soft)}
+@media(max-width:760px){.hero,.author{grid-template-columns:1fr}.photo{max-width:210px}.stamp{right:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.w{opacity:1}mark{background-size:100% .85em}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><div class="wrap"><b>BTMD17608</b><a href="#abstract">Abstract</a><a href="#contents">Contents</a><a href="#figures">Figures</a><a href="#eval">Evaluation</a><a href="#refs">References</a><a href="#author">Author</a></div></nav>
+<main>
+<div class="wrap"><header class="hero">
+<div>
+<h1>Research and Innovation</h1>
+<p class="by">Prof. Bhumika Shah, Sarvajanik College of Engineering and Technology, Surat. B.Tech III, Semester VI, mandatory course.</p>
+<ul class="kw"><li>research problem</li><li>literature survey</li><li>innovation</li><li>creativity</li><li>patents</li><li>technical writing</li></ul>
+<div class="row"><a class="btn" href="#contents">Read the contents</a><a class="btn alt" href="#figures">Try the figures</a></div>
+</div>
+<div class="sheet"><div class="stamp" aria-hidden="true">ACCEPTED<br>for your<br>career</div><svg id="net" viewBox="0 0 340 190" role="img" aria-label="A citation network of papers"></svg><p class="cap">Fig. 0. A citation network. Each dot is a paper and each line is one paper citing another.</p></div>
+</header></div>
+
+<section class="band" id="abstract"><div class="wrap">
+<h2><span class="sn">1</span>Abstract</h2>
+<p class="abs" id="abs" aria-label="A research paper starts with a question, not an answer. This course shows how to find a question worth asking, check what is already known, think of something new, protect it, and write it up so others can read it."></p>
+<p>The course meets once a week for 15 teaching hours in total. It has no lab, and the examples come from AI and data science.</p>
+</div></section>
+
+<section id="contents"><div class="wrap">
+<h2><span class="sn">2</span>Contents</h2>
+<p>The six units are the six sections of your first paper. Tap a section to see its topics and class notes.</p>
+<div class="toc" id="toc"></div>
+<div id="panel" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="figures"><div class="wrap">
+<h2><span class="sn">3</span>Figures</h2>
+<p>Three small experiments. Try them before you read the theory.</p>
+<div class="figs">
+<div class="sheet fig"><span class="no">Fig. 1 (Unit 1)</span><h3>Research problem builder</h3>
+<label for="dm">Domain</label><select id="dm"></select><label for="gp">What is the gap?</label><select id="gp"></select>
+<div class="out" id="rq" aria-live="polite"></div><p class="cap">A good problem is clear, narrow, testable, useful and possible in a semester.</p></div>
+<div class="sheet fig"><span class="no">Fig. 2 (Unit 2)</span><h3>The literature funnel</h3>
+<div id="fun"></div><p class="msg" id="fm" aria-live="polite"></p><div class="row"><button class="btn sm" id="fnx">Next filter</button><button class="btn sm alt" id="frs">Start again</button></div></div>
+<div class="sheet fig"><span class="no">Fig. 3 (Unit 5)</span><h3>Patent, copyright or something else?</h3>
+<div class="item" id="ip" aria-live="polite"></div><div class="opts" id="ipo"></div><p class="msg" id="im" aria-live="polite"></p></div>
+</div></div></section>
+
+<section id="eval"><div class="wrap">
+<h2><span class="sn">4</span>Evaluation and contributions</h2>
+<div class="two">
+<div class="sheet"><h3>Table 1. Marks</h3>
+<table><thead><tr><th>Component</th><th>Marks</th></tr></thead><tbody><tr><td>Term end examination (TEE)</td><td>60</td></tr><tr><td>Continuous assessment 1 (CA1)</td><td>25</td></tr><tr><td>Continuous assessment 2 (CA2)</td><td>15</td></tr><tr><td><b>Total, theory only</b></td><td><b>100</b></td></tr></tbody></table>
+<p class="cap">Teaching scheme: 1 lecture a week, no tutorial, no practical. No credits.</p>
+<p style="margin:14px 0 0;font-size:1rem">What the exam asks of you (percent):</p>
+<div class="bar" role="img" aria-label="Remember 30, understand 30, apply 20, analyse 10, evaluate 10"><span style="width:30%;background:var(--yel)">Remember 30</span><span style="width:30%;background:var(--mint)">Understand 30</span><span style="width:20%;background:var(--sky)">Apply 20</span><span style="width:10%;background:var(--pink)">An 10</span><span style="width:10%;background:#E5D9B6">Ev 10</span></div></div>
+<div class="sheet"><h3>Contributions</h3><p style="font-size:1rem">By the end of the course you can:</p>
+<ol style="padding-left:1.3rem;margin:0"><li>Formulate research problems for investigation.</li><li>Conduct a survey and find fruitful, innovative options for a solution.</li><li>Evaluate different design solutions for a problem.</li><li>Spot where intellectual property rights apply in real problems.</li><li>Prepare technical proposals and publications.</li></ol></div>
+</div></div></section>
+
+<section class="band" id="refs"><div class="wrap">
+<h2><span class="sn">5</span>References</h2>
+<div class="two">
+<ol class="ref" style="margin:0">
+<li>V. Bairagi and M. V. Munot, <i>Research Methodology: A Practical and Scientific Approach</i>, CRC Press, 2018, first edition.</li>
+<li>R. Kumar, <i>Research Methodology: A Step by Step Guide for Beginners</i>, Sage Publication, latest edition.</li>
+<li>P. Trott, <i>Innovation Management and New Product Development</i>, Pitman, 2000, first edition.</li></ol>
+<div class="sheet"><h3>Scholar's toolkit</h3><p style="font-size:1rem">Free tools that real researchers use. They are not in the syllabus, but they will save you hours.</p>
+<ul class="tool" style="padding-left:1.2rem;margin:0"><li><a href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar</a> to find papers and see who cited them</li><li><a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> for free early copies of AI and data science papers</li><li><a href="https://www.zotero.org" target="_blank" rel="noopener">Zotero</a> to keep references in order</li><li><a href="https://www.overleaf.com" target="_blank" rel="noopener">Overleaf</a> to write a paper in LaTeX</li></ul></div>
+</div></div></section>
+
+<section id="author"><div class="wrap">
+<h2><span class="sn">6</span>About the author</h2>
+<div class="author">
+<div class="photo"><span aria-hidden="true">BS</span><img src="prof-bhumika.jpg" alt="Prof. Bhumika Shah" onerror="this.style.display='none'"></div>
+<div><h3>Prof. Bhumika Shah</h3><p class="role">Assistant Professor</p>
+<p class="inst">Department of Artificial Intelligence and Data Science (IT), Sarvajanik College of Engineering and Technology, Surat</p>
+<p>My research is in AI, NLP and image processing, with papers on facial feature extraction, opinion mining and brain connectivity visualisation. I have guided 6+ postgraduate and 12+ undergraduate research projects. Most of what I know about research I learned from questions that did not work the first time.</p>
+<ul class="stats"><li><b>21</b>years teaching</li><li><b>11+</b>papers published</li><li><b>200+</b>citations</li></ul></div>
+</div></div></section>
+
+<section class="ack"><div class="wrap">
+<h2><span class="sn">7</span>Acknowledgements</h2>
+<p>Have a research idea, or a question that will not go away? Bring it to me. I would like to read it.</p>
+<div class="row"><a class="btn" href="https://bhumikaa7981.github.io/meet-bhumika/#connect">Visit my home page</a><a class="btn alt" href="mailto:bhumika.shah@scet.ac.in">Send an email</a></div>
+</div></section>
+</main>
+<footer>Designed and developed by Prof. Bhumika Shah, Sarvajanik College of Engineering and Technology, Surat.</footer>
+
+<script>
+/* UNIT DATA: add class notes as ['Title','notes/unit03/file.pdf'] in the last list of a unit */
+const U=[
+[1,'Introduction to Research',3,'Your idea sounds interesting, but what exactly is the problem?',['Meaning of a research problem','Sources of research problems','Criteria and characteristics of a good research problem','Errors in selecting a research problem','Scope and objectives','Approaches to investigating solutions'],[]],
+[2,'Literature Survey and Data Collection',3,'Has someone already solved this? How do you know?',['Sources of literature','Effective approaches to literature study','Data collection, analysis and interpretation','Plagiarism analysis','Research ethics'],[]],
+[3,'Innovation and Creativity',3,'Is this idea new, or only new to you?',['Innovation: meaning, concept, characteristics, importance, principles and process','Creativity: meaning, concept, importance and the creativity process','Hurdles to creativity'],[]],
+[4,'Tools for Innovation',2,'What would you try if you were not afraid of a wrong answer?',['Traditional versus creative thinking','Individual creativity techniques'],[]],
+[5,'Intellectual Property',2,'Who owns your idea once you have written it down?',['Patents, designs, trademark and copyright','Process of patenting and development','Procedure for grant of patents and scope of patent rights','Licensing and transfer of technology','Patent information and databases','Geographical indications'],[]],
+[6,'Technical Writing and Publishing',2,'If a reader stops after the abstract, what must they have learned?',['Effective technical writing','How to write a report and a paper','Research proposal format','Technical poster writing','Presenting and publishing research findings'],[]]
+];
+const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function show(n){const u=U[n-1];document.querySelectorAll('.tr').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u==n));
+$('panel').innerHTML=`<h3>${u[0]}. ${u[1]}</h3><div class="rev"><b>Reviewer 2 asks</b>${u[3]}</div><div class="two"><div><b>Topics (${u[2]} hours)</b><ul>${u[4].map(t=>`<li>${t}</li>`).join('')}</ul></div><div><b>Class notes</b>${u[5].length?`<ul>${u[5].map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a></li>`).join('')}</ul>`:'<p class="note" style="margin-top:8px">Notes for this unit will appear here after we discuss the topics in class.</p>'}</div></div>`}
+$('toc').innerHTML=U.map(u=>`<button class="tr" aria-pressed="false" data-u="${u[0]}"><span class="num">${u[0]}</span><span class="tt">${u[1]}</span><span class="dots"></span><span class="hr">${u[2]} hrs</span></button>`).join('');
+$('toc').addEventListener('click',e=>{const b=e.target.closest('.tr');if(b)show(+b.dataset.u)});show(1);
+/* progress bar */
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+/* citation network */
+const N=[[40,60,9],[120,30,13],[200,80,16],[90,130,10],[170,150,12],[260,40,8],[250,130,14],[30,150,7],[310,95,9]],E=[[0,1],[1,2],[0,3],[3,4],[2,4],[1,5],[5,2],[2,6],[4,6],[3,7],[6,8],[5,8]],C=['#FFE76A','#BFEBD2','#FFC9D6','#BFE3F5'];
+$('net').innerHTML=E.map(e=>`<line x1="${N[e[0]][0]}" y1="${N[e[0]][1]}" x2="${N[e[1]][0]}" y2="${N[e[1]][1]}" stroke="#5B6B73" stroke-width="1.5"/>`).join('')+N.map((n,i)=>`<circle class="pulse" style="animation-delay:${-i*.5}s" cx="${n[0]}" cy="${n[1]}" r="${n[2]}" fill="${C[i%4]}" stroke="#22313A" stroke-width="2"/><text x="${n[0]}" y="${n[1]+4}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#22313A">[${i+1}]</text>`).join('');
+/* abstract typewriter */
+const A='A research paper starts with a [question], not an answer. This course shows how to find a [question worth asking], check what is [already known], think of something [new], [protect it], and [write it up] so others can read it.';
+let h='';A.split(/(\[[^\]]+\])/).forEach(t=>{if(t[0]==='[')h+='<mark>'+t.slice(1,-1).split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')+'</mark>';else h+=t.split(' ').filter(Boolean).map(w=>`<span class="w">${w}</span>`).join(' ')+' '});
+$('abs').innerHTML=h;const ws=[...document.querySelectorAll('#abs .w')],mk=[...document.querySelectorAll('#abs mark')];
+let started=false;function type(){if(started)return;started=true;ws.forEach((w,i)=>setTimeout(()=>{w.classList.add('on');const m=w.closest('mark');if(m&&w===m.querySelector('.w'))setTimeout(()=>m.classList.add('on'),150)},RM?0:i*55))}
+new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){type();o.disconnect()}},{threshold:.3}).observe($('abs'));
+/* fig 1 */
+const D=['sentiment analysis of Gujarati text','detecting plant disease from leaf photos','predicting student dropout from attendance data','reading X-ray images with AI'],G=['collect a reliable dataset','make the current method more accurate','check whether the method still works in local conditions','explain why the model gives its answers'];
+$('dm').innerHTML=D.map((d,i)=>`<option value="${i}">${d}</option>`).join('');$('gp').innerHTML=G.map((g,i)=>`<option value="${i}">${['Data is missing','Existing method is weak','Nobody tested it locally','Results cannot be explained'][i]}</option>`).join('');
+const rq=()=>$('rq').textContent=`Research question: In ${D[$('dm').value]}, how can we ${G[$('gp').value]}?`;$('dm').onchange=$('gp').onchange=rq;rq();
+/* fig 2 */
+const F=[['1,200 papers found',100,'Search Google Scholar with your keywords. Too many to read.'],['120 after titles',62,'Read only the titles. Drop whatever is off topic.'],['25 after abstracts',36,'Read the abstracts. Keep what answers your question.'],['8 read closely',18,'Read these in full, take notes and cite them. This is your literature survey.']];let fs=0;
+function fun(){$('fun').innerHTML=F.map((f,i)=>`<div class="fn ${i>fs?'dim':''}" style="width:${f[1]}%">${f[0]}</div>`).join('');$('fm').textContent=F[fs][2]}
+$('fnx').onclick=()=>{if(fs<3)fs++;fun()};$('frs').onclick=()=>{fs=0;fun()};fun();
+/* fig 3 */
+const CAT=['Patent','Copyright','Trademark','Design','Geographical indication'],IP=[['A new sensor that detects plant disease early',0],['The text of your final year thesis',1],['The name and logo of a new startup',2],['The unique shape of a smartwatch body',3],['Darjeeling tea, made only in one region',4]];let ip=0,sc=0;
+function ipShow(){if(ip>=IP.length){$('ip').textContent=`Done. You scored ${sc} out of ${IP.length}.`;$('ipo').innerHTML='<button id="rs">Play again</button>';$('im').textContent='';$('rs').onclick=()=>{ip=0;sc=0;ipShow()};return}
+$('ip').textContent=IP[ip][0];$('im').textContent='Which kind of protection fits best?';$('ipo').innerHTML=CAT.map((c,i)=>`<button data-c="${i}">${c}</button>`).join('')}
+$('ipo').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const ok=+b.dataset.c===IP[ip][1];if(ok)sc++;$('im').textContent=(ok?'Correct. ':'Not quite. It is a ')+(ok?'':CAT[IP[ip][1]].toLowerCase()+'. ');ip++;setTimeout(ipShow,1300)});ipShow();
+</script>
+</body>
+</html>
